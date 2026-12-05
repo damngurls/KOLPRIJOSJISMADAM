@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24080F">
+<title>KOLPRIMADAMJOSJIS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ background:#18070C;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px 0 24px;
+}
+h2{margin:0;color:#F2D4B0;letter-spacing:1px}
+.sub{color:#B99CA3;font-size:13px;margin-top:7px}
+h3{color:#F2D4B0}
+.categories{
+ display:flex;gap:9px;overflow:auto;
+ margin:20px 0;
+}
+button{
+ background:#35121D;
+ color:#EBD5D8;
+ border:1px solid #713347;
+ padding:11px 17px;
+ border-radius:22px;
+ white-space:nowrap;
+}
+button.active{
+ background:#8D263F;
+ border-color:#D5A15D;
+ color:white;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+.item{
+ background:#2B1019;
+ border:1px solid #572334;
+ border-radius:13px;
+ overflow:hidden;
+}
+.thumb{
+ height:155px;
+ background:linear-gradient(145deg,#65243A,#230B13);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#E5C3A0;
+ font-size:13px;
+ position:relative;
+}
+.lock{
+ position:absolute;
+ right:9px;
+ bottom:9px;
+ background:#18070C;
+ border-radius:20px;
+ padding:7px;
+}
+.info{padding:12px}
+.price{
+ color:#E6B76D;
+ font-weight:bold;
+ margin:9px 0;
+}
+.buy{
+ width:100%;
+ border-radius:9px;
+ background:#84243C;
+ border:1px solid #B85B70;
+ color:white;
+}
+#detail{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#18070C;
+ padding:24px;
+ z-index:5;
+}
+#detail button{width:100%;margin-top:15px}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <h2>KOLPRIMADAMJOSJIS</h2>
+  <div class="sub">EXCLUSIVE DIGITAL COLLECTION</div>
+ </div>
+ <div>♛</div>
+</header>
+
+<h3>Galeri Koleksi</h3>
+<div class="sub">Temukan koleksi pilihanmu</div>
+
+<div class="categories">
+ <button class="active" onclick="filter('Semua',this)">Semua</button>
+ <button onclick="filter('Foto',this)">Foto</button>
+ <button onclick="filter('Video',this)">Video</button>
+ <button onclick="filter('Preview',this)">Preview</button>
+</div>
+
+<div class="grid" id="gallery"></div>
+
+<div id="detail">
+ <button onclick="closeDetail()">← Kembali</button>
+ <h2 id="detailName"></h2>
+ <p class="sub">Koleksi terkunci hingga pembelian terverifikasi.</p>
+ <h3 id="detailPrice"></h3>
+ <button onclick="alert('Integrasi pembayaran belum diaktifkan.')">
+ BELI SEKARANG
+ </button>
+</div>
+
+<script>
+const products=[
+ {id:1,name:"Koleksi 01",type:"Foto",price:15000},
+ {id:2,name:"Koleksi 02",type:"Foto",price:20000},
+ {id:3,name:"Koleksi 03",type:"Video",price:25000},
+ {id:4,name:"Koleksi 04",type:"Foto",price:15000},
+ {id:5,name:"Koleksi 05",type:"Video",price:30000},
+ {id:6,name:"Koleksi 06",type:"Foto",price:20000}
+];
+
+const gallery=document.getElementById("gallery");
+
+function render(list){
+ gallery.innerHTML="";
+ list.forEach(p=>{
+  gallery.innerHTML+=`
+  <div class="item">
+   <div class="thumb">
+    KOLEKSI ${String(p.id).padStart(2,"0")}
+    <span class="lock">🔒</span>
+   </div>
+   <div class="info">
+    <b>${p.name}</b>
+    <div class="price">Rp${p.price.toLocaleString("id-ID")}</div>
+    <button class="buy" onclick="openDetail(${p.id})">
+     Lihat Detail
+    </button>
+   </div>
+  </div>`;
+ });
+}
+
+function filter(type,btn){
+ document.querySelectorAll(".categories button")
+ .forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render(type==="Semua"?products:
+ products.filter(p=>p.type===type));
+}
+
+function openDetail(id){
+ const p=products.find(x=>x.id===id);
+ document.getElementById("detailName").innerText=p.name;
+ document.getElementById("detailPrice").innerText=
+ "Harga: Rp"+p.price.toLocaleString("id-ID");
+ document.getElementById("detail").style.display="block";
+}
+
+function closeDetail(){
+ document.getElementById("detail").style.display="none";
+}
+
+render(products);
+</script>
+</body>
+</html>
